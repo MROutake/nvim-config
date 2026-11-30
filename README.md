@@ -1,8 +1,5 @@
 # Neovim-Konfiguration
 
-Meine Einstellungen für Neovim 0.12: Plugins über lazy.nvim, Farben Catppuccin Mocha,
-eingerichtet für C/C++, Arduino, Python, Lua und Markdown. Kommentare und Doku sind auf Deutsch.
-
 ## Installieren
 
 Erst die Pakete aus [Requirements](#requirements) installieren, dann:
