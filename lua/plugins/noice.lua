@@ -1,21 +1,37 @@
--- noice.nvim: Befehlszeile (: / ?) als Fenster oben, wie in LazyVim
+-- Befehlszeile als Popup in der Mitte (wie LazyVim). Die untere Befehlszeile verschwindet
+-- (cmdheight = 0), dadurch liegt die lualine direkt über der tmux-Leiste.
 return {
     "folke/noice.nvim",
+
+    -- Abhängigkeiten
+    dependencies = {
+        "MunifTanjim/nui.nvim",
+    },
+
+    -- Ladeverhalten
     event = "VeryLazy",
-    dependencies = { "MunifTanjim/nui.nvim" },
 
     opts = {
-        -- Befehlsfenster oben, Vorschläge direkt darunter
-        presets = { command_palette = true },
+        -- : und / und ? im Popup in der Mitte
+        cmdline = {
+            view = "cmdline_popup",
+        },
 
-        -- Meldungen zeigt noice, weil es unten keine Befehlszeile mehr gibt (cmdheight = 0).
-        -- Benachrichtigungen und LSP-Fenster bleiben wie bisher
-        notify = { enabled = false },
-        lsp = {
-            progress = { enabled = false },
-            hover = { enabled = false },
-            signature = { enabled = false },
-            message = { enabled = false },
+        -- Meldungen klein unten rechts statt in der Befehlszeile
+        messages = {
+            view = "mini",
+            view_error = "mini",
+            view_warn = "mini",
+        },
+        notify = {
+            view = "mini",
+        },
+
+        -- Fertige Vorlagen
+        presets = {
+            long_message_to_split = true, -- lange Ausgaben (z. B. :messages) in einem Split
+            lsp_doc_border = true,        -- Rahmen um Hover und Signatur
         },
     },
+
 }

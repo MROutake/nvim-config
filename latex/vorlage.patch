@@ -1,0 +1,282 @@
+diff --git a/.gitignore b/.gitignore
+new file mode 100644
+index 0000000..1432316
+--- /dev/null
++++ b/.gitignore
+@@ -0,0 +1,2 @@
++build/
++*.synctex.gz
+diff --git a/latex-template.tex b/arbeit.tex
+similarity index 86%
+rename from latex-template.tex
+rename to arbeit.tex
+index e668896..11dc3f2 100644
+--- a/latex-template.tex
++++ b/arbeit.tex
+@@ -51,6 +51,9 @@
+ \usepackage[NewCommands]{ragged2e} % Better raggedleft formating
+ \newcolumntype{v}[1]{>{\PreserveBackslash{\raggedright}\hspace{0pt}}p{#1}}
+ 
++% Zitierweise und Literaturverzeichnis (siehe zitate.tex)
++\input{zitate}
++
+ % Anhang (siehe appendix.tex)
+ \input{appendix}
+ 
+@@ -69,10 +72,16 @@
+ % Man spart sich also das Tippen von "Abbildung".
+ \usepackage[noabbrev]{cleveref} % unbedingt nach hyperref laden
+ 
++% Empfehlungen 5.6: "Bild 1" statt "Abbildung 1", Verweise auf Gleichungen als "Gl. (1)"
++\addto\captionsngerman{\renewcommand{\figurename}{Bild}\renewcommand{\listfigurename}{Bilderverzeichnis}}
++\crefname{figure}{Bild}{Bilder}
++\crefname{equation}{Gl.}{Gln.}
++
+ \begin{document}
+ 
+-% Verwendung von kleingeschriebenen römischen Zahlen (i,ii,...) für alle Inhalte vor Abschnitt 1
+-\pagenumbering{roman}
++% Empfehlungen 5.2: keine Seitenzahlen vor der Einleitung
++\hypersetup{pageanchor=false}
++\pagenumbering{gobble}
+ 
+ % 1,5-facher Zeilenabstand
+ \onehalfspacing
+@@ -167,21 +176,22 @@ Die Kurzfassung in deutscher und englischer Sprache hat das Ziel, dem Leser Inha
+ \subsection*{Abkürzungen}
+ 
+ \begin{tabular}{ll}
+-ADC&			Analog-Digital-Umsetzer\\
+-DAC&			Digital-Analog-Umsetzer\\
+-GPIO&			Programmierbarer Eingabe-/Ausgabekontakt eines Mikrocontrollers\\
++  ADC  & Analog-Digital-Umsetzer                                         \\
++  DAC  & Digital-Analog-Umsetzer                                         \\
++  GPIO & Programmierbarer Eingabe-/Ausgabekontakt eines Mikrocontrollers \\
+ \end{tabular}
+ 
+ \subsection*{Formelzeichen}
+ 
+ \begin{tabular}{ll}
+-  $A_\text{Pel}$ & Peltierfläche in \unit{\milli\metre\squared}\\
+-  $A_\text{s}$ & Spannungsquerschnitt in \unit{\milli\metre\squared}\\
++  $A_\text{Pel}$ & Peltierfläche in \unit{\milli\metre\squared}        \\
++  $A_\text{s}$   & Spannungsquerschnitt in \unit{\milli\metre\squared} \\
+ \end{tabular}
+ 
+-% Umstellung der Seitennummerierung von römisch auf arabisch
++% Seitennummerierung beginnt mit Seite 1 der Einleitung
+ \cleardoublepage
+ \pagenumbering{arabic}
++\hypersetup{pageanchor=true}
+ 
+ % Einleitung
+ % *****************************************************************************
+@@ -221,11 +231,11 @@ unter Beachtung des aktuellen internationalen Standes auf dem Arbeitsgebiet. Fol
+ Fragen sind zu klären:
+ 
+ \begin{itemize}
+-\item Ziel und Zweck der Arbeit,
+-\item Ausgangspunkt und Abgrenzung des Themas,
+-\item Art, Umfang, Form und Genauigkeit der zu erreichenden Arbeitsergebnisse,
+-\item Teilziele, Mittel und Methoden der Bearbeitung, Abhängigkeit der Teilergebnisse
+-voneinander.
++  \item Ziel und Zweck der Arbeit,
++  \item Ausgangspunkt und Abgrenzung des Themas,
++  \item Art, Umfang, Form und Genauigkeit der zu erreichenden Arbeitsergebnisse,
++  \item Teilziele, Mittel und Methoden der Bearbeitung, Abhängigkeit der Teilergebnisse
++        voneinander.
+ \end{itemize}
+ 
+ 
+@@ -254,27 +264,7 @@ offene Probleme, Schlussfolgerungen und konkrete Vorschläge für weitere Forsch
+ % Literaturverzeichnis
+ % *****************************************************************************
+ 
+-\clearpage
+-\phantomsection
+-\addcontentsline{toc}{section}{Literaturverzeichnis}
+-\begin{thebibliography}{999}	%damit es im inhaltsverz steht
+-\normalsize
+-
+-\subsection*{Bücher}	%  * nimmt nummerierung raus
+-\bibitem {KR1} \textit{Krause, W.:} Gerätekonstruktion in Feinwerktechnik und Elektronik. 3.Aufl. 2011. [München, Wien]: Carl Hanser Verlag  - ISBN 3-446-19608-0
+-
+-
+-\subsection*{Datenblätter}	%  * nimmt nummerierung raus
+-
+-\bibitem {SE05} LM1086.pdf Stand 2005: www.ti.com/lit/ds/symlink/lm1086.pdf\\ (27.05.2013)
+-
+-
+-\subsection*{Internet}	%  * nimmt nummerierung raus
+-
+-\bibitem {St01} www.photoresearch.com/current/lrs455.asp (26.01.2013)
+-
+-
+-\end{thebibliography}
++\printbibliography[heading=bibintoc, title={Literaturverzeichnis}]
+ 
+ % Anhang
+ % *****************************************************************************
+@@ -289,11 +279,11 @@ Abbildungs- bzw.\@ Tabellenverzeichnis im Hauptteil der Arbeit, sondern in den
+ zugehörigen Verzeichnissen am Anfang des Anhangs!
+ 
+ In der Datei \texttt{appendix.tex} können die Befehle \texttt{\textbackslash
+-listofalofs} und \texttt{\textbackslash listofalots} auskommentiert werden, um
++  listofalofs} und \texttt{\textbackslash listofalots} auskommentiert werden, um
+ kein Abbildungs- bzw.\@ Tabellenverzeichnis für den Anhang zu generieren.
+ 
+ Zusätzlich kann die Definition des Befehls \texttt{\textbackslash
+-useappendixtocs} angepasst werden, so dass Abbildungen und Tabellen im Anhang
++  useappendixtocs} angepasst werden, so dass Abbildungen und Tabellen im Anhang
+ \emph{doch} in den Verzeichnissen im Hauptteil der Arbeit erscheinen (siehe
+ \texttt{appendix.tex}).
+ 
+diff --git a/latexmkrc b/latexmkrc
+new file mode 100644
+index 0000000..9a79387
+--- /dev/null
++++ b/latexmkrc
+@@ -0,0 +1,3 @@
++$pdf_mode = 1;        # pdflatex
++$aux_dir = 'build';   # Hilfsdateien nach build/, die PDF bleibt neben arbeit.tex
++$out_dir = '.';
+diff --git a/literatur.bib b/literatur.bib
+new file mode 100644
+index 0000000..e69de29
+diff --git a/titlepage.tex b/titlepage.tex
+index 7270363..6e3ea95 100644
+--- a/titlepage.tex
++++ b/titlepage.tex
+@@ -1,45 +1,43 @@
+ \thispagestyle{empty}
+ \begin{center}
+-\Large \textbf{TECHNISCHE UNIVERSITÄT DRESDEN \\ \vspace{1cm}
+-FAKULTÄT ELEKTROTECHNIK\\
+-UND INFORMATIONSTECHNIK\\ \vspace{1cm}
+-Institut für Feinwerktechnik\\
+-und Elektronik-Design\\ \vspace{2cm}
+-{\Huge \ifthenelse{\boolean{Diplomarbeit}}{DIPLOMARBEIT}{STUDIENARBEIT}}}\\ \vspace{1cm}
++  \Large \textbf{TECHNISCHE UNIVERSITÄT DRESDEN \\ \vspace{1cm}
++    FAKULTÄT ELEKTROTECHNIK\\
++    UND INFORMATIONSTECHNIK\\ \vspace{1cm}
++    Institut für Feinwerktechnik\\
++    und Elektronik-Design\\ \vspace{2cm}
++    {\Huge \ifthenelse{\boolean{Diplomarbeit}}{DIPLOMARBEIT}{STUDIENARBEIT}}}\\ \vspace{1cm}
+ \end{center}
+ \begin{flushleft}
+-\begin{tabular}{ll}\\
+-Thema: &  xxxx xxxx xxxx\\ \ifthenelse{\boolean{Diplomarbeit}}{}{\vspace{4cm}}
++  \begin{tabular}{ll}                                              \\
++    Thema:         & xxxx xxxx xxxx                   \\ \ifthenelse{\boolean{Diplomarbeit}}{}{\vspace{4cm}}
+ 
+-&\\
++                   &                                  \\
+ 
+-Vorgelegt von: &  xxxx xxxx\\
+-&\\
+-geboren am: & xx.xx.xxxx \hspace{1cm} in: xxxx\\\\\ifthenelse{\boolean{Diplomarbeit}}{}{\\}
+-
+-\end{tabular}
++    Vorgelegt von: & xxxx xxxx                        \\
++                   &                                  \\
++    geboren am:    & xx.xx.xxxx \hspace{1cm} in: xxxx \\\\\ifthenelse{\boolean{Diplomarbeit}}{}{\\}
++  \end{tabular}
+ \end{flushleft}
+ 
+ \ifthenelse{\boolean{Diplomarbeit}}{
+-\begin{center}
+-zum\\
+-Erlangen des akademischen Grades\\
+-\vspace{0.4cm}
+-{\Huge \textbf{DIPLOMINGENIEUR}}\\
+-\vspace{0.25cm}
+-(Dipl.-Ing.)\\
+-\end{center}
++  \begin{center}
++    zum\\
++    Erlangen des akademischen Grades\\
++    \vspace{0.4cm}
++    {\Huge \textbf{DIPLOMINGENIEUR}}\\
++    \vspace{0.25cm}
++    (Dipl.-Ing.)\\
++  \end{center}
+ }{}
+ 
+ 
+ \begin{flushleft}
+-\begin{tabular}{ll}\\
+-Betreuer: & xxxx\\
+-&\\
+-Verantwortlicher Hochschullehrer: &  xxxx\\
+-&\\
+-Tag der Einreichung: & xx.xx.xxxx\\
+-
+-\end{tabular}
++  \begin{tabular}{ll}                                           \\
++    Betreuer:                         & xxxx       \\
++                                      &            \\
++    Verantwortlicher Hochschullehrer: & xxxx       \\
++                                      &            \\
++    Tag der Einreichung:              & xx.xx.xxxx \\
++  \end{tabular}
+ \end{flushleft}
+ 
+diff --git a/zitate.tex b/zitate.tex
+new file mode 100644
+index 0000000..d6f9614
+--- /dev/null
++++ b/zitate.tex
+@@ -0,0 +1,53 @@
++% Zitierweise und Literaturverzeichnis nach Lienig, "Empfehlungen für die Ausarbeitung
++% wissenschaftlicher Arbeiten" (2026), Abschnitte 5.3 bis 5.5.
++%
++%   \cite{MUS26}       wörtlich übernommen:   [MUS26]
++%   \cite[12]{MUS26}   mit Seite:             [MUS26, S. 12]
++%   \vgl{MUS26}        sinngemäß übernommen:  [MUS26], im Verzeichnis steht "Vgl." davor
++%
++% literatur.bib kommt aus Zotero (in Neovim: Leertaste l z). Nicht von Hand ändern.
++\usepackage[autostyle]{csquotes}
++\usepackage[
++  backend=biber,
++  style=alphabetic,
++  sorting=anyt,
++  giveninits=true,
++  maxbibnames=99,
++  date=year,
++  urldate=short,
++  datezeros=true,
++  isbn=true,
++]{biblatex}
++\addbibresource{literatur.bib}
++
++% Das Kürzel ist der Key aus Zotero: drei Buchstaben des ersten Nachnamens und zwei Ziffern
++% des Jahres, weitere Arbeiten im selben Jahr mit a, b, ... (Better BibTeX vergibt ihn so).
++\DeclareLabelalphaTemplate{\labelelement{\field{entrykey}}}
++
++% Verfasser: "Lienig, J.; Brümmer, H.:" kursiv, Titel in normaler Schrift
++\DeclareNameAlias{sortname}{family-given}
++\DeclareNameAlias{author}{family-given}
++\DeclareNameAlias{editor}{family-given}
++\DeclareDelimFormat[bib]{multinamedelim}{\addsemicolon\space}
++\DeclareDelimFormat[bib]{finalnamedelim}{\addsemicolon\space}
++\DeclareDelimFormat[bib]{nametitledelim}{\textit{\addcolon}\space}
++\DeclareFieldFormat*{title}{#1}
++\DeclareFieldFormat*{citetitle}{#1}
++\DeclareFieldFormat*{booktitle}{#1}
++\DeclareFieldFormat*{journaltitle}{#1}
++\AtBeginBibliography{%
++  \renewcommand*{\mkbibnamefamily}[1]{\textit{#1}}%
++  \renewcommand*{\mkbibnamegiven}[1]{\textit{#1}}%
++  \renewcommand*{\mkbibnameprefix}[1]{\textit{#1}}%
++}
++\renewbibmacro*{in:}{}
++
++% DOI als Adresse, Abrufdatum als "(abgerufen am 01.01.2026)"
++\DeclareFieldFormat{doi}{\url{https://doi.org/#1}}
++\DeclareFieldFormat{url}{\url{#1}}
++\DefineBibliographyStrings{ngerman}{urlseen = {abgerufen am}}
++
++% Sinngemäß übernommen: "Vgl." vor dem Eintrag
++\DeclareBibliographyCategory{vgl}
++\newcommand*{\vgl}[2][]{\addtocategory{vgl}{#2}\cite[#1]{#2}}
++\renewbibmacro*{begentry}{\ifcategory{vgl}{Vgl\adddot\addspace}{}}

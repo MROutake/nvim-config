@@ -2,9 +2,9 @@
 -- damit die Palette nur dort steht und die Leiste automatisch mitzieht.
 local function farben()
     local leiste  = { attribute = "bg", highlight = "TabLineFill" }  -- Leiste und inaktive Buffer
-    local aktiv   = { attribute = "bg", highlight = "TabLineSel" }   -- aktiver Buffer
+    local aktiv   = { attribute = "fg", highlight = "Title" }        -- aktiver Buffer: gefüllt im Akzent
     local leise   = { attribute = "fg", highlight = "TabLine" }      -- Schrift inaktiv
-    local text    = { attribute = "fg", highlight = "TabLineSel" }   -- Schrift aktiv
+    local text    = { attribute = "bg", highlight = "TabLineFill" }  -- Schrift aktiv: dunkel auf Akzent
     local linie   = { attribute = "fg", highlight = "WinSeparator" } -- Trennlinien
     local akzent  = { attribute = "fg", highlight = "Title" }        -- Unterstrich, Markierungen
 
@@ -22,18 +22,18 @@ local function farben()
         -- Ungespeicherte Änderungen
         modified          = { fg = akzent, bg = leiste },
         modified_visible  = { fg = akzent, bg = leiste },
-        modified_selected = { fg = akzent, bg = aktiv, sp = akzent },
+        modified_selected = { fg = text, bg = aktiv, sp = akzent },
 
         -- Trennlinien
         separator          = { fg = linie, bg = leiste },
         separator_visible  = { fg = linie, bg = leiste },
         separator_selected = { fg = linie, bg = aktiv, sp = akzent },
         indicator_visible  = { fg = leiste, bg = leiste },
-        indicator_selected = { fg = akzent, bg = aktiv, sp = akzent },
+        indicator_selected = { fg = aktiv, bg = aktiv, sp = akzent },
 
         -- Tabseiten (rechts in der Leiste)
         tab          = { fg = leise, bg = leiste },
-        tab_selected = { fg = akzent, bg = aktiv, sp = akzent },
+        tab_selected = { fg = text, bg = aktiv, sp = akzent },
         tab_close    = { fg = leise, bg = leiste },
         tab_separator          = { fg = linie, bg = leiste },
         tab_separator_selected = { fg = linie, bg = aktiv, sp = akzent },
@@ -49,7 +49,7 @@ local function farben()
     for _, name in ipairs(gruppen) do
         hl[name] = { bg = leiste }
         hl[name .. "_visible"] = { bg = leiste }
-        hl[name .. "_selected"] = { bg = aktiv, sp = akzent }
+        hl[name .. "_selected"] = { fg = text, bg = aktiv, sp = akzent }
     end
 
     return hl
@@ -101,7 +101,7 @@ return {
 
             -- Aktiver Buffer
             indicator = {
-                style = "underline",         -- Aktiven Buffer unterstreichen
+                style = "none",              -- Aktiver Buffer ist schon gefüllt
             },
 
             -- Neo-tree-Integration

@@ -8,7 +8,10 @@ return {
 
         -- Diagnostik
         vim.diagnostic.config({
-            virtual_text = true,      -- Meldungen direkt im Code
+            -- Meldungen direkt im Code, in Notebooks nur für die aktuelle Zeile
+            virtual_text = function(_, buf)
+                return vim.b[buf].notebook and { current_line = true } or {}
+            end,
             signs = true,             -- Symbole am Zeilenrand
             underline = true,         -- Fehler unterstreichen
             update_in_insert = false, -- Beim Schreiben nicht aktualisieren
@@ -148,6 +151,7 @@ return {
             "basedpyright",
             "ruff",
             "lua_ls",
+            "texlab",
         })
     end,
 }

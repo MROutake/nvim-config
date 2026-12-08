@@ -1,0 +1,20 @@
+#!/bin/sh
+# Neue wissenschaftliche Arbeit anlegen und in Neovim öffnen: latex-neu masterarbeit
+# Die Vorlage liegt in ~/Vorlagen/Thesis. Fehlt sie, wird sie einmalig von der Uni geholt und angepasst.
+set -e
+vorlage=~/Vorlagen/Thesis
+[ $# -eq 1 ] || { echo "Aufruf: latex-neu <Ordnername>" >&2; exit 1; }
+[ ! -e "$1" ] || { echo "$1 gibt es schon" >&2; exit 1; }
+if [ ! -d "$vorlage" ]; then
+    neu=$(mktemp -d)
+    git clone -q https://gitlab.hrz.tu-chemnitz.de/IFTE-EDA/Thesis.git "$neu/Thesis"
+    git -C "$neu/Thesis" checkout -q 9b1920b # auf diesen Stand passt der Patch
+    git -C "$neu/Thesis" apply ~/.config/nvim/latex/vorlage.patch
+    rm -rf "$neu/Thesis/.git"
+    mkdir -p ~/Vorlagen
+    mv "$neu/Thesis" "$vorlage"
+    rmdir "$neu"
+fi
+cp -r "$vorlage" "$1"
+cd "$1"
+exec nvim arbeit.tex

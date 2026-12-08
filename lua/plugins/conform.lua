@@ -64,9 +64,25 @@ return {
 
             -- cmake fehlt bewusst: cmake-format gibt es nur im AUR.
             sh = { "shfmt" },
+            tex = { "latexindent" },
 
             -- Makefile: nur Leerzeichen am Zeilenende entfernen, Tabs bleiben unberührt.
             make = { "trim_whitespace" },
+        },
+
+        -- Eigene Einstellungen der Formatter
+        formatters = {
+            -- LaTeX: nur einrücken und Tabellen ausrichten, Zeilen nicht umbrechen; keine indent.log anlegen
+            latexindent = {
+                args = { "-g", vim.fn.has("win32") == 1 and "NUL" or "/dev/null", "-y=defaultIndent: '  '", "-" },
+            },
+
+            -- Notebooks schmaler, damit der Code neben der Ausgabe ganz zu sehen ist
+            ruff_format = {
+                append_args = function(_, ctx)
+                    return vim.b[ctx.buf].notebook and { "--line-length", "72" } or {}
+                end,
+            },
         },
 
         -- Standardverhalten

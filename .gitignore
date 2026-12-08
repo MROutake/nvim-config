@@ -3,3 +3,7 @@ nvim-pack-lock.json
 
 # Eigene Angaben je Rechner
 lua/config/local.lua
+
+# Sicherungskopien und Python-Zwischendateien
+*.bak
+__pycache__/

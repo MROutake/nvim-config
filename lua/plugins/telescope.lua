@@ -154,6 +154,11 @@ return {
 
             -- Suchfunktionen
             pickers = {
+                -- LSP-Sprünge dürfen in Bibliotheken (.pio, .venv, ...) landen: dort ohne Ausschlussliste
+                lsp_definitions = { file_ignore_patterns = {} },
+                lsp_type_definitions = { file_ignore_patterns = {} },
+                lsp_implementations = { file_ignore_patterns = {} },
+
                 -- Dateisuche
                 -- Punkt-Dateien (.gitignore, .clangd, ...) gehören dazu. Was in .gitignore steht,
                 -- bleibt draußen, nur .env-Dateien werden trotzdem gezeigt (scripts/find_files.lua).

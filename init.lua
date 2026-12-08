@@ -8,6 +8,9 @@ vim.keymap.set({ "n", "v" }, "<Space>", "<Nop>", { silent = true })
 -- Lädt die Allgemeinen Configs 
 require("config.options")
 require("config.keymaps")
+require("config.platformio")
+require("config.notebook")
+require("config.latex")
 require("config.cpptest")
 require("config.cppdoku")
 -- Eigene Angaben je Rechner (lua/config/local.lua, nicht in Git), darf fehlen

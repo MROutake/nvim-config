@@ -1,0 +1,18 @@
+#!/bin/sh
+# fenster-nav <h|j|k|l> [tmux-pane]: Fokus in eine Richtung, erst tmux-Bereich, am Rand das Hyprland-Fenster.
+# Aufgerufen von tmux (CTRL + hjkl) und von Neovim, wenn dort kein Split mehr in der Richtung liegt.
+case $1 in
+    h) flag=L rand=left   richtung=left ;;
+    j) flag=D rand=bottom richtung=down ;;
+    k) flag=U rand=top    richtung=up ;;
+    l) flag=R rand=right  richtung=right ;;
+    *) echo "Aufruf: fenster-nav <h|j|k|l> [pane]" >&2; exit 1 ;;
+esac
+pane=${2:-$TMUX_PANE}
+# Gezoomter Bereich zählt als Rand, sonst würde der Wechsel den Zoom aufheben
+if [ -n "$pane" ] && [ "$(tmux display -p -t "$pane" "#{?window_zoomed_flag,1,#{pane_at_$rand}}")" = 0 ]; then
+    exec tmux select-pane -t "$pane" -"$flag"
+fi
+cmd="hl.dsp.focus({ direction = \"$richtung\" })"
+# -i 0: tmux überlebt einen Hyprland-Neustart und kennt dann nur die alte Instanz
+hyprctl dispatch "$cmd" >/dev/null 2>&1 || hyprctl -i 0 dispatch "$cmd" >/dev/null

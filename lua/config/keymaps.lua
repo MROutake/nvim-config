@@ -29,21 +29,24 @@ map.set("n", "<leader>v", "<cmd>vsplit<CR>", { silent = true, desc = "Vertikal t
 map.set("n", "<leader>xs", "<cmd>close<CR>", { silent = true, desc = "Fenster schließen" })
 
 -- Fensternavigation
-map.set("n", "<C-h>", "<C-w>h", opts) -- Fenster links
-map.set("n", "<C-j>", "<C-w>j", opts) -- Fenster unten
-map.set("n", "<C-k>", "<C-w>k", opts) -- Fenster oben
-map.set("n", "<C-l>", "<C-w>l", opts) -- Fenster rechts
-
--- Alt+h/j/k/l: wie oben, am Rand weiter ins Nachbar-Pane von psmux/tmux
--- (Gegenstück: config/psmux/psmux.conf)
-for taste, richtung in pairs({ h = "-L", j = "-D", k = "-U", l = "-R" }) do
-    map.set({ "n", "i", "t" }, "<M-" .. taste .. ">", function()
-        local vorher = vim.api.nvim_get_current_win()
-        vim.cmd.wincmd(taste)
-        if vim.api.nvim_get_current_win() == vorher and vim.env.TMUX then
-            vim.system({ "tmux", "select-pane", richtung })
+-- CTRL oder Alt + hjkl: Split in der Richtung; gibt es keinen, weiter zum tmux-/psmux-Bereich.
+-- Unter Hyprland übernimmt das bin/fenster-nav (am Rand weiter zum Fenster). Gegenstück: tmux.conf / psmux.conf
+local fenster_nav = vim.fn.expand("~/.local/bin/fenster-nav")
+for key, flag in pairs({ h = "-L", j = "-D", k = "-U", l = "-R" }) do
+    local function wechseln()
+        local win = vim.api.nvim_get_current_win()
+        vim.cmd.wincmd(key)
+        if win ~= vim.api.nvim_get_current_win() then
+            return
         end
-    end, { silent = true, desc = "Fenster oder Pane wechseln (" .. taste .. ")" })
+        if vim.fn.has("win32") == 0 and vim.fn.executable(fenster_nav) == 1 then
+            vim.system({ fenster_nav, key })
+        elseif vim.env.TMUX then
+            vim.system({ "tmux", "select-pane", flag })
+        end
+    end
+    map.set("n", "<C-" .. key .. ">", wechseln, { silent = true, desc = "Fenster oder Pane wechseln (" .. key .. ")" })
+    map.set({ "n", "i", "t" }, "<M-" .. key .. ">", wechseln, { silent = true, desc = "Fenster oder Pane wechseln (" .. key .. ")" })
 end
 
 -- Einrückung
