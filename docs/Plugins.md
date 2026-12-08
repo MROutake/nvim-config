@@ -23,6 +23,7 @@ mindmap
       conform
       treesitter
       todo-comments
+      neogen
       undotree
     Sprach-Helfer LSP
       nvim-lspconfig
@@ -44,6 +45,7 @@ mindmap
 | catppuccin | Farbschema (Mocha, dunkel) | [README](https://github.com/catppuccin/nvim) |
 | bufferline | Reiter oben für offene Dateien           | [README](https://github.com/akinsho/bufferline.nvim)   |
 | lualine    | Statuszeile unten                        | [README](https://github.com/nvim-lualine/lualine.nvim) |
+| noice      | Befehlszeile als Fenster oben            | [README](https://github.com/folke/noice.nvim)          |
 | snacks     | QOL Anpassungen                          | [README](https://github.com/folke/snacks.nvim)         |
 | which-key  | Zeigt nach `Leader` die möglichen Tasten | [README](https://github.com/folke/which-key.nvim)      |
 
@@ -65,6 +67,7 @@ mindmap
 | conform                     | Formatiert Code, auch beim Speichern      | [README](https://github.com/stevearc/conform.nvim)                                                           |
 | nvim-treesitter             | Farben und Struktur für Code              | [README](https://github.com/nvim-treesitter/nvim-treesitter)                                                 |
 | todo-comments               | Hebt TODO und FIXME hervor und findet sie | [README](https://github.com/folke/todo-comments.nvim)                                                        |
+| neogen | Doxygen-Kommentare als Vorlage | [README](https://github.com/danymat/neogen) |
 | undotree                    | Baum aller Änderungen zum Zurückgehen     | [README](https://github.com/mbbill/undotree)                                                                 |
 
 ## LSP

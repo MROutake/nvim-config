@@ -1,2 +1,5 @@
 # Von nvim selbst erzeugt, gehört nicht zur Konfiguration
 nvim-pack-lock.json
+
+# Eigene Angaben je Rechner
+lua/config/local.lua

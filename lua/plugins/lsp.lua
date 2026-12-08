@@ -137,6 +137,12 @@ return {
         })
 
         -- Sprachserver aktivieren
+        -- :ClangdCheck zeigt, welche Compile-Datenbank, welcher Compiler und welche Config für die offene Datei gelten
+        vim.api.nvim_create_user_command("ClangdCheck", function()
+            local file = vim.api.nvim_buf_get_name(0)
+            vim.cmd("botright 15split | terminal clangd --check=\"" .. file .. "\"")
+        end, { desc = "clangd --check für die offene Datei" })
+
         vim.lsp.enable({
             "clangd",
             "basedpyright",

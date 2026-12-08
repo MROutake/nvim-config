@@ -56,6 +56,14 @@ return {
         -- Tasten im Menü: j/k bewegen, d löscht, m/M verschieben, u/U ganz nach oben/unten.
         -- Gespeichert wird beim Schließen des Menüs.
         harpoon:extend({
+            -- Aus dem Dateibaum zuerst ins Fenster rechts daneben: neo-tree behält sein
+            -- Fenster, Harpoon läse dann dessen Zeilen und stürzt ab
+            SELECT = function()
+                if vim.bo.filetype == "neo-tree" then
+                    vim.cmd("wincmd l")
+                end
+            end,
+
             UI_CREATE = function(cx)
                 local function map(taste, aktion, beschreibung)
                     vim.keymap.set("n", taste, aktion, {

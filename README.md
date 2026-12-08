@@ -2,11 +2,33 @@
 
 ## Installieren
 
-Erst die Pakete aus [Requirements](#requirements) installieren, dann:
+Dieselbe Config läuft unter Linux und Windows. Erst die Pakete aus [Requirements](#requirements) installieren.
+
+Linux:
 
 ```sh
 git clone https://github.com/MROutake/nvim-config ~/.config/nvim
 nvim
+```
+
+Windows (PowerShell 7):
+
+```powershell
+git clone https://github.com/MROutake/nvim-config "$env:LOCALAPPDATA\nvim"
+nvim
+```
+
+Parallel zu einer vorhandenen Config: in den Ordner `nvim-neu` statt `nvim` klonen und mit `$env:NVIM_APPNAME='nvim-neu'; nvim` (Linux: `NVIM_APPNAME=nvim-neu nvim`) starten.
+
+### Angaben je Rechner
+
+`lua/config/local.lua` (nicht in Git, darf fehlen):
+
+```lua
+vim.g.doxygen_copyright = "Copyright (c) %Y, Firma" -- ohne Angabe: keine Copyright-Zeile
+vim.g.doxygen_author = "Name (mail@example.com)"    -- ohne Angabe: aus der Git-Einstellung
+vim.g.codelldb_path = "/pfad/zu/codelldb"           -- nur wenn codelldb nicht im PATH ist
+vim.g.debugpy_python = "/pfad/zu/python"            -- Python mit dem Paket debugpy
 ```
 
 Beim ersten Start lädt lazy.nvim alle Plugins.
@@ -77,14 +99,55 @@ flowchart LR
 
 Alles liegt in `~/.config/nvim/lua/`.
 
+## Tests und Doku (C++)
+
+| Ich will …                        | Taste / Befehl |
+| --------------------------------- | -------------- |
+| `tests/` in einem Modul anlegen   | `:CppTestInit` |
+| alle Tests / einen Test           | `Leader t t` / `Leader t r` |
+| Tests debuggen                    | `Leader t d` |
+| Doku-Kommentar einfügen           | `Leader c n` |
+| Doku erzeugen                     | `Leader c g` |
+
+Tests ohne nvim-Oberfläche: `nvim -l <config>/scripts/cpptest.lua <Modulordner>`.
+
+Windows: liegen `C:\portable\mingw32` (32-Bit-g++) und `C:\portable\cpputest32` vor, wird damit in 32 Bit gebaut (andere Orte: `CPPTEST_GCC_DIR`, `CPPUTEST_DIR`). Sonst nimmt cmake den Compiler aus dem PATH.
+
 ## Requirements
+
+### Linux (Arch)
 
 ```sh
 sudo pacman -S --needed neovim git ripgrep fd make gcc tree-sitter-cli \
   lazygit clang lua-language-server ruff stylua prettier \
-  gdb python-debugpy nodejs npm wl-clipboard ttf-jetbrains-mono-nerd uv
+  gdb python-debugpy nodejs npm wl-clipboard ttf-jetbrains-mono-nerd uv \
+  cmake ninja doxygen
 uv tool install basedpyright
 ```
+
+Für die Tests zusätzlich CppUTest (nicht in den pacman-Paketen oben, z. B. aus dem AUR: `cpputest`).
+
+### Windows
+
+```powershell
+$ids = 'Microsoft.PowerShell', 'Git.Git', 'Neovim.Neovim', 'BurntSushi.ripgrep.MSVC', 'sharkdp.fd',
+       'JesseDuffield.lazygit', 'tree-sitter.tree-sitter-cli', 'LuaLS.lua-language-server',
+       'OpenJS.NodeJS.24', 'astral-sh.uv', 'MSYS2.MSYS2'
+foreach ($id in $ids) { winget install --id $id --exact }
+uv tool install basedpyright
+uv tool install ruff
+npm install -g prettier @johnnymorganz/stylua-bin
+```
+
+In MSYS2:
+
+```sh
+pacman -S --needed mingw-w64-x86_64-{gcc,clang,clang-tools-extra,cmake,ninja,gdb,doxygen,cpputest}
+```
+
+`C:\msys64\mingw64\bin` gehört in den PATH. Als C++-Debugger wird [codelldb](https://github.com/vadimcn/codelldb/releases) genommen, wenn es gefunden wird (`gdb` schreibt unter Windows die Programmausgabe in ein Extra-Fenster). Dazu eine Nerd-Font im Terminal einstellen.
+
+Bekannt: bei 32-Bit-Programmen zeigt codelldb Funktionsparameter teils falsch an.
 
 <details>
 <summary>Paket Liste</summary>

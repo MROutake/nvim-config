@@ -1,4 +1,22 @@
--- Debugger: nvim-dap mit Oberfläche. C/C++ über gdb, Python über debugpy.
+-- Debugger: nvim-dap mit Oberfläche. C/C++ über codelldb oder gdb, Python über debugpy.
+-- codelldb wird genommen, wenn es da ist. Unter Windows nötig: mit gdb landet die
+-- Programmausgabe in einem Extra-Fenster.
+
+local is_windows = vim.fn.has("win32") == 1
+
+local function find_codelldb()
+    -- Mason-Ordner der Standard-Installation, auch wenn diese Config unter anderem Namen läuft
+    local mason = vim.fn.fnamemodify(vim.fn.stdpath("data"), ":h")
+        .. (is_windows and "/nvim-data" or "/nvim")
+        .. "/mason/packages/codelldb/extension/adapter/codelldb"
+        .. (is_windows and ".exe" or "")
+
+    for _, path in ipairs({ vim.g.codelldb_path or "", vim.fn.exepath("codelldb"), mason }) do
+        if path ~= "" and vim.uv.fs_stat(path) then
+            return path
+        end
+    end
+end
 
 -- Tasten: { Taste, Funktion aus dap, Beschreibung }
 local dap_tasten = {
@@ -148,13 +166,53 @@ return {
             args = { "--interpreter=dap", "--eval-command", "set print pretty on" },
         }
 
+        -- codelldb-Adapter
+        local codelldb = find_codelldb()
+        local cpp_adapter = "gdb"
+
+        if codelldb then
+            cpp_adapter = "codelldb"
+            dap.adapters.codelldb = {
+                type = "server",
+                port = "${port}",
+                executable = {
+                    command = codelldb,
+                    args = { "--port", "${port}" },
+                    detached = not is_windows,
+                },
+            }
+
+            -- 32-Bit-Programme: Windows meldet beim Start den Lader-Haltepunkt als Ausnahme
+            dap.listeners.after.event_stopped["lader_haltepunkt"] = function(session, body)
+                if body.reason == "exception" and (body.description or ""):find("0x4000001f", 1, true) then
+                    session:request("continue", { threadId = body.threadId }, function() end)
+                end
+            end
+        end
+
         -- C++-Debug-Konfiguration
         dap.configurations.cpp = {
             {
                 name = "C++ Programm starten",
-                type = "gdb",
+                type = cpp_adapter,
                 request = "launch",
+                -- CMake-Projekt (build/ vorhanden): erst bauen, bei genau einem Programm nicht fragen
                 program = function()
+                    if vim.uv.fs_stat(vim.fn.getcwd() .. "/build/CMakeCache.txt") then
+                        vim.cmd("silent! wall")
+                        -- ponytail: nvim wartet beim Bauen; asynchron, falls Projekte groß werden
+                        local res = vim.system({ "cmake", "--build", "build" }, { text = true }):wait()
+                        if res.code ~= 0 then
+                            vim.notify((res.stdout or "") .. (res.stderr or ""), vim.log.levels.ERROR)
+                            return dap.ABORT
+                        end
+                        local programme = vim.tbl_filter(function(f)
+                            return vim.fn.isdirectory(f) == 0 and vim.fn.executable(f) == 1
+                        end, vim.fn.glob(vim.fn.getcwd() .. "/build/*", false, true))
+                        if #programme == 1 then
+                            return programme[1]
+                        end
+                    end
                     return vim.fn.input("Pfad zur ausführbaren Datei: ", vim.fn.getcwd() .. "/", "file")
                 end,
                 cwd = "${workspaceFolder}",
@@ -162,10 +220,15 @@ return {
             },
         }
 
+        -- Unit-Tests des Moduls (<leader>td), siehe lua/config/cpptest.lua
+        table.insert(dap.configurations.cpp, 1, require("config.cpptest").dap_config(cpp_adapter))
+
         -- Gleiche Konfiguration für C
         dap.configurations.c = dap.configurations.cpp
 
-        -- Python-Debugger
-        require("dap-python").setup("/usr/bin/python")
+        -- Python-Debugger: dieses Python braucht das Paket debugpy
+        require("dap-python").setup(
+            vim.g.debugpy_python or vim.fn.exepath(is_windows and "python" or "python3")
+        )
     end,
 }

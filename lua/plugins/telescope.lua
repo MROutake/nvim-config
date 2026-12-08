@@ -11,16 +11,32 @@ return {
         -- Schnelle Fuzzy-Suche
         {
             "nvim-telescope/telescope-fzf-native.nvim",
-            build = "make",
+            -- cmake statt make: läuft unter Windows und Linux gleich
+            build = "cmake -S. -Bbuild -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5"
+                .. " && cmake --build build --config Release",
 
             cond = function()
-                return vim.fn.executable("make") == 1
+                return vim.fn.executable("cmake") == 1
             end,
         },
     },
 
     -- Ladeverhalten
     cmd = "Telescope",
+
+    -- Auswahllisten (z. B. <leader>tr) sollen Telescope nutzen, auch bevor es geladen ist:
+    -- der erste Aufruf lädt es, ui-select ersetzt dann diese Funktion
+    init = function()
+        local einfach = vim.ui.select
+        local function erster_aufruf(...)
+            require("lazy").load({ plugins = { "telescope.nvim" } })
+            if vim.ui.select == erster_aufruf then
+                vim.ui.select = einfach -- Laden fehlgeschlagen: Neovims Liste nutzen
+            end
+            return vim.ui.select(...)
+        end
+        vim.ui.select = erster_aufruf
+    end,
 
     -- Globale Tastenkombinationen
     keys = {
@@ -86,7 +102,8 @@ return {
                     prompt_position = "top",
                     width = 0.90,
                     height = 0.85,
-                    preview_width = 0.50,
+                    -- nur hier: das kleine Auswahlfenster (center) kennt keine Vorschaubreite
+                    horizontal = { preview_width = 0.50 },
                 },
 
                 -- Ausgeschlossene Verzeichnisse
@@ -139,14 +156,12 @@ return {
             pickers = {
                 -- Dateisuche
                 -- Punkt-Dateien (.gitignore, .clangd, ...) gehören dazu. Was in .gitignore steht,
-                -- bleibt draußen, nur .env-Dateien werden trotzdem gezeigt (zweiter fd-Aufruf).
+                -- bleibt draußen, nur .env-Dateien werden trotzdem gezeigt (scripts/find_files.lua).
                 find_files = {
                     find_command = {
-                        "sh",
-                        "-c",
-                        "{ fd --type f --hidden --exclude .git;"
-                            .. " fd --type f --hidden --no-ignore --exclude .git --exclude .pio"
-                            .. " --exclude .cache --exclude .venv --exclude node_modules '^\\.env'; } | sort -u",
+                        vim.v.progpath,
+                        "-l",
+                        vim.fn.stdpath("config") .. "/scripts/find_files.lua",
                     },
                 },
 

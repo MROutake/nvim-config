@@ -178,6 +178,34 @@ Gehört zu [nvim](../README.md). Vergessen? In nvim `Leader` drücken und warten
 </details>
 
 <details>
+<summary>Tests (`Leader t`, nur C/C++)</summary>
+
+| Taste | Was passiert |
+|---|---|
+| `Leader t t` | Alle Tests bauen und ausführen |
+| `Leader t r` | Einen Test wählen |
+| `Leader t l` | Letzten Lauf wiederholen |
+| `Leader t d` | Tests im Debugger |
+| Im Testfenster: `q` / `gf` | Schließen / Datei unter dem Cursor öffnen |
+| `:CppTestInit` | `tests/` im Ordner der Datei anlegen |
+| `:CppTestClean` | `tests/build` löschen |
+
+</details>
+
+<details>
+<summary>Doku-Kommentare (Doxygen)</summary>
+
+| Taste | Was passiert |
+|---|---|
+| `Leader c n` | Kommentar für Funktion oder Klasse |
+| `Leader c D` | Dateikopf (Cursor in Zeile 1) |
+| `Leader c v` | `///<` hinter eine Variable (nur C/C++) |
+| `Tab` | Nächstes Feld |
+| `Leader c g` oder `:CppDoku [Ordner]` | HTML-Doku des Ordners erzeugen, fehlende Kommentare in der Liste |
+
+</details>
+
+<details>
 <summary>Markdown und Einstellungen</summary>
 
 | Taste | Was passiert |

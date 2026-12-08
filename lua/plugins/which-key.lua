@@ -26,6 +26,7 @@ return {
             { "<leader>gh", group = "Git Hunk" },
             { "<leader>m", group = "Markdown" },
             { "<leader>s", group = "Suche" },
+            { "<leader>t", group = "Tests" },
             { "<leader>u", group = "Einstellungen" },
             { "<leader>w", group = "Fenster" },
         },

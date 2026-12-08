@@ -7,8 +7,12 @@ local query_drivers = {}
 
 if is_windows then
 
-    -- Xilinx Vitis
     query_drivers = {
+        -- PC-Compiler (MSYS2, 32-Bit-g++ der Unit-Tests)
+        "C:/msys64/mingw64/bin/*",
+        "C:/portable/mingw32/bin/*",
+
+        -- Xilinx Vitis
         "C:/Xilinx/Vitis/**/bin/armr5-none-eabi-g++.exe",
         "C:/Xilinx/Vitis/**/bin/armr5-none-eabi-gcc.exe",
         "C:/Xilinx/Vitis/**/bin/armr5-none-eabi-g++.EXE",
@@ -25,6 +29,10 @@ else
         -- Arduino
         home .. "/.arduino15/packages/**/bin/*-gcc",
         home .. "/.arduino15/packages/**/bin/*-g++",
+
+        -- PC-Compiler
+        "/usr/bin/gcc",
+        "/usr/bin/g++",
 
         -- ARM Embedded
         "/usr/bin/arm-none-eabi-gcc",
@@ -56,6 +64,13 @@ return {
         -- Cross-Compiler
         "--query-driver=" .. table.concat(query_drivers, ","),
     },
+
+    -- Eine clangd-Instanz je Git-Repo. Mit dem Standard (.clangd als Marker) bekommt tests/ eine eigene Wurzel
+    -- und damit eine zweite Instanz mit anderem Index.
+    root_dir = function(bufnr, on_dir)
+        local file = vim.api.nvim_buf_get_name(bufnr)
+        on_dir(vim.fs.root(file, ".git") or vim.fs.root(file, { "compile_commands.json", ".clangd" }))
+    end,
 
     -- Unterstützte Dateitypen
     filetypes = {

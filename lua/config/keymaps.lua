@@ -34,6 +34,18 @@ map.set("n", "<C-j>", "<C-w>j", opts) -- Fenster unten
 map.set("n", "<C-k>", "<C-w>k", opts) -- Fenster oben
 map.set("n", "<C-l>", "<C-w>l", opts) -- Fenster rechts
 
+-- Alt+h/j/k/l: wie oben, am Rand weiter ins Nachbar-Pane von psmux/tmux
+-- (Gegenstück: config/psmux/psmux.conf)
+for taste, richtung in pairs({ h = "-L", j = "-D", k = "-U", l = "-R" }) do
+    map.set({ "n", "i", "t" }, "<M-" .. taste .. ">", function()
+        local vorher = vim.api.nvim_get_current_win()
+        vim.cmd.wincmd(taste)
+        if vim.api.nvim_get_current_win() == vorher and vim.env.TMUX then
+            vim.system({ "tmux", "select-pane", richtung })
+        end
+    end, { silent = true, desc = "Fenster oder Pane wechseln (" .. taste .. ")" })
+end
+
 -- Einrückung
 map.set("v", "<", "<gv", opts) -- Nach links einrücken
 map.set("v", ">", ">gv", opts) -- Nach rechts einrücken

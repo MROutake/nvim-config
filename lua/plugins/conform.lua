@@ -64,6 +64,9 @@ return {
 
             -- cmake fehlt bewusst: cmake-format gibt es nur im AUR.
             sh = { "shfmt" },
+
+            -- Makefile: nur Leerzeichen am Zeilenende entfernen, Tabs bleiben unberührt.
+            make = { "trim_whitespace" },
         },
 
         -- Standardverhalten
