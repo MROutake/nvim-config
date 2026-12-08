@@ -166,6 +166,6 @@ return {
         dap.configurations.c = dap.configurations.cpp
 
         -- Python-Debugger
-        require("dap-python").setup("/usr/bin/python")
+        require("dap-python").setup("/usr/bin/python3")
     end,
 }

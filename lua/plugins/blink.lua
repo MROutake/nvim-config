@@ -38,7 +38,20 @@ return {
             ["<C-d>"] = { "scroll_documentation_down", "fallback" },
 
             -- Snippets
-            ["<Tab>"] = { "snippet_forward", "fallback" },
+            -- Tab: im Snippet weiter, sonst über eine schließende Klammer/Anführungszeichen springen
+            ["<Tab>"] = {
+                "snippet_forward",
+                function()
+                    local spalte = vim.api.nvim_win_get_cursor(0)[2]
+                    local zeichen = vim.api.nvim_get_current_line():sub(spalte + 1, spalte + 1)
+                    if zeichen ~= "" and (")]}>\"'`"):find(zeichen, 1, true) then
+                        -- Cursor darf hier nicht direkt bewegt werden; <C-g>U hält Rückgängig intakt
+                        vim.api.nvim_feedkeys(vim.keycode("<C-g>U<Right>"), "ni", false)
+                        return true
+                    end
+                end,
+                "fallback",
+            },
             ["<S-Tab>"] = { "snippet_backward", "fallback" },
         },
 
@@ -106,6 +119,11 @@ return {
                 "path",
                 "snippets",
                 "buffer",
+            },
+
+            -- Fließtext: nur LaTeX-Befehle, Quellen und Pfade, sonst ersetzt Enter normale Wörter
+            per_filetype = {
+                tex = { "lsp", "path" },
             },
         },
 

@@ -178,6 +178,40 @@ Gehört zu [nvim](../README.md). Vergessen? In nvim `Leader` drücken und warten
 </details>
 
 <details>
+<summary>Notebook (`Leader n`)</summary>
+
+Für Python-Dateien mit `# %%`-Zellen und `.ipynb`. Markdown (mit Formeln und Bildern), Textausgaben und Plots erscheinen rechts daneben. Speichern formatiert auf 72 Zeichen Breite.
+
+| Taste | Was passiert |
+|---|---|
+| `Alt+Enter` | Zelle ausführen (auch beim Tippen) |
+| `Leader n c` / `n m` / `n l` | Neue Zelle darunter: Code / Markdown / LaTeX |
+| `Leader n n` | Zelle ausführen und zur nächsten |
+| `Leader n o` | Alles von oben bis hier ausführen |
+| `Leader n a` | Alle Zellen ausführen |
+| `]n` / `[n` | Nächste / vorige Zelle |
+| `Leader n r` / `Leader n q` | Konsole neu starten / schließen |
+
+</details>
+
+<details>
+<summary>LaTeX (`Leader l`)</summary>
+
+Neue Arbeit: `latex-neu <Name>` im Terminal. Für Quellen muss Zotero offen sein.
+
+| Taste | Was passiert |
+|---|---|
+| `Leader l l` | Automatisch bauen an/aus, PDF öffnet sich daneben |
+| `Leader l z` | Quelle aus Zotero einfügen |
+| `Leader l Z` | Andere Zotero-Sammlung wählen |
+| `Leader l v` | In der PDF zur Cursorstelle springen |
+| `Strg+Klick` in der PDF | Zurück zur Textstelle |
+| `Leader l e` | Fehlerliste |
+| `Leader l t` | Inhaltsverzeichnis |
+
+</details>
+
+<details>
 <summary>Markdown und Einstellungen</summary>
 
 | Taste | Was passiert |

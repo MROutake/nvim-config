@@ -10,6 +10,15 @@ nvim
 ```
 
 Beim ersten Start lädt lazy.nvim alle Plugins.
+Danach `:Lazy restore`, damit es genau die Versionen aus `lazy-lock.json` sind.
+
+Die kleinen Hilfsskripte verlinken (`latex-neu` und `fenster-nav`):
+
+```sh
+mkdir -p ~/.local/bin && ln -s ~/.config/nvim/bin/* ~/.local/bin/
+```
+
+`~/.local/bin` muss im `PATH` stehen. Notebooks, LaTeX und PlatformIO sind eigene Pakete weiter unten, du brauchst nur, was du nutzt.
 
 ## Doku
 
@@ -41,6 +50,15 @@ mindmap
       w v teilen
     b Offene Dateien
       b j wählen
+    n Notebook
+      n n Zelle ausführen
+      n m neue Zelle
+    l LaTeX
+      l l PDF bauen
+      l z Quelle einfügen
+    p PlatformIO
+      p b bauen
+      p u flashen
     m Markdown
       m p Vorschau
     u Einstellungen
@@ -63,12 +81,33 @@ mindmap
 | Git öffnen                        | `Leader g g`  |
 | zwischen offenen Dateien wechseln | `Tab`       |
 
+## Notebooks ohne Browser
+
+`nvim analyse.ipynb` öffnet das Notebook als Python-Datei mit `# %%`-Zellen. **Alt+Enter** führt die Zelle aus, rechts daneben erscheinen Text, Tabellen, Plots und Markdown mit Formeln. Geht in tmux und ohne, braucht aber kitty.
+
+## LaTeX mit Zotero
+
+`latex-neu masterarbeit` legt eine Arbeit nach der Vorlage des IFTE (TU Dresden) an. Beim ersten Mal holt der Befehl die Vorlage von der Uni und passt sie an (`latex/vorlage.patch`). `Leader l l` baut die PDF bei jedem Speichern, `Leader l z` fügt eine Quelle aus einer Zotero-Sammlung ein: `\cite{LIE24}` wird zu `[LIE24]`.
+
+<details>
+<summary>Zotero einmalig einrichten</summary>
+
+1. In Zotero das Plugin [Better BibTeX](https://retorque.re/zotero-better-bibtex/installation/) installieren.
+2. Einstellungen → Better BibTeX → Formel für den Zitierschlüssel:
+   `(auth(3) || title.substring(1, 3)).upper + shortyear`
+3. Einstellungen → Erweitert → Konfiguration bearbeiten: `extensions.zotero.translators.better-bibtex.exportTitleCase` auf `false`, sonst werden deutsche Titel falsch großgeschrieben.
+
+Zotero muss offen sein, wenn du eine Quelle einfügst.
+
+</details>
+
 ## Config
 
 ```mermaid
 flowchart LR
   init["init.lua<br/>Start"] --> opt["config/options.lua<br/>Grundeinstellungen"]
   init --> keys["config/keymaps.lua<br/>allgemeine Tasten"]
+  init --> extra["config/platformio.lua, notebook.lua, latex.lua<br/>eigene Erweiterungen"]
   init --> lazy["config/lazy.lua<br/>lädt Plugins"]
   lazy --> plug["plugins/NAME.lua<br/>je Plugin eine Datei<br/>mit seinen Tasten"]
   lazy --> farbe["plugins/catppuccin.lua<br/>Farben"]
@@ -84,6 +123,22 @@ sudo pacman -S --needed neovim git ripgrep fd make gcc tree-sitter-cli \
   lazygit clang lua-language-server ruff stylua prettier \
   gdb python-debugpy nodejs npm wl-clipboard ttf-jetbrains-mono-nerd uv
 uv tool install basedpyright
+```
+
+Zusätzlich, je nachdem was du nutzt:
+
+```sh
+# Notebooks (Alt+Enter)
+sudo pacman -S --needed kitty tmux imagemagick python-rich tectonic poppler
+
+# LaTeX und Zotero (gut 2 GB, vor allem Schriften)
+sudo pacman -S --needed texlive-basic texlive-latex texlive-latexrecommended \
+  texlive-latexextra texlive-fontsrecommended texlive-fontsextra texlive-langgerman \
+  texlive-bibtexextra texlive-mathscience texlive-binextra texlive-plaingeneric \
+  biber texlab zathura zathura-pdf-mupdf perl-yaml-tiny perl-file-homedir curl zotero
+
+# PlatformIO (ESP32, Arduino)
+uv tool install platformio
 ```
 
 <details>
@@ -108,7 +163,18 @@ uv tool install basedpyright
 | `nodejs`, `npm` | Markdown-Vorschau im Browser |
 | `wl-clipboard` | Kopieren und Einfügen mit dem System |
 | `ttf-jetbrains-mono-nerd` | Schrift mit den Symbolen |
-| `uv` | Installiert `basedpyright` (Sprach-Helfer für Python, nicht in pacman) |
+| `uv` | Installiert `basedpyright` (Sprach-Helfer für Python, nicht in pacman), startet Notebooks und jupytext |
+| `kitty` | Terminal, das Plots und Bilder anzeigen kann |
+| `tmux` | Ausgabe der Notebooks neben dem Code |
+| `imagemagick` | Verkleinert Bilder in Markdown-Zellen |
+| `python-rich` | Formatiert Markdown-Zellen |
+| `tectonic`, `poppler` | Zeichnen Matrizen und mehrzeilige Formeln in Notebooks |
+| `texlive-…`, `biber` | Bauen die PDF mit Literaturverzeichnis |
+| `texlab` | Sprach-Helfer für LaTeX |
+| `zathura`, `zathura-pdf-mupdf` | PDF neben Neovim, mit Vim-Tasten |
+| `perl-yaml-tiny`, `perl-file-homedir` | Braucht der LaTeX-Formatierer `latexindent` |
+| `zotero`, `curl` | Quellen einfügen |
+| `platformio` | Bauen und Flashen von Mikrocontrollern |
 
 </details>
 

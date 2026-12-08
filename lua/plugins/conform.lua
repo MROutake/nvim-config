@@ -64,6 +64,22 @@ return {
 
             -- cmake fehlt bewusst: cmake-format gibt es nur im AUR.
             sh = { "shfmt" },
+            tex = { "latexindent" },
+        },
+
+        -- Eigene Einstellungen der Formatter
+        formatters = {
+            -- LaTeX: nur einrücken und Tabellen ausrichten, Zeilen nicht umbrechen; keine indent.log anlegen
+            latexindent = {
+                args = { "-g", "/dev/null", "-y=defaultIndent: '  '", "-" },
+            },
+
+            -- Notebooks schmaler, damit der Code neben der Ausgabe ganz zu sehen ist
+            ruff_format = {
+                append_args = function(_, ctx)
+                    return vim.b[ctx.buf].notebook and { "--line-length", "72" } or {}
+                end,
+            },
         },
 
         -- Standardverhalten

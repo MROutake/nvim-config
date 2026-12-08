@@ -21,25 +21,21 @@ return {
             theme = "auto",              -- Aktives Farbschema verwenden
             globalstatus = true,         -- Eine gemeinsame Statusleiste
 
-            -- Trennzeichen
-            section_separators = {
-                left = "",
-                right = "",
-            },
-            component_separators = {
-                left = "",
-                right = "",
-            },
+            -- Runde Enden wie die Pillen der Leiste
+            section_separators = { left = "", right = "" },
+            component_separators = "",
         },
 
         sections = {
-            -- Modus
+            -- Modus (als einziges gefüllt)
             lualine_a = {
                 {
                     "mode",
+                    separator = { left = "", right = "" },
                     fmt = function(str)
-                        return " " .. str
-                    end,               },
+                        return " " .. str
+                    end,
+                },
             },
 
             -- Git
@@ -101,7 +97,7 @@ return {
 
             -- Dateiposition
             lualine_z = {
-                "progress",             -- Position in der Datei
+                { "progress", separator = { left = "", right = "" } }, -- Position in der Datei
             },
         },
 

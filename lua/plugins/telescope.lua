@@ -86,7 +86,7 @@ return {
                     prompt_position = "top",
                     width = 0.90,
                     height = 0.85,
-                    preview_width = 0.50,
+                    horizontal = { preview_width = 0.50 }, -- nur hier erlaubt, sonst stürzen kleine Auswahlfenster ab
                 },
 
                 -- Ausgeschlossene Verzeichnisse
@@ -137,6 +137,11 @@ return {
 
             -- Suchfunktionen
             pickers = {
+                -- LSP-Sprünge dürfen in Bibliotheken (.pio, .venv, ...) landen: dort ohne Ausschlussliste
+                lsp_definitions = { file_ignore_patterns = {} },
+                lsp_type_definitions = { file_ignore_patterns = {} },
+                lsp_implementations = { file_ignore_patterns = {} },
+
                 -- Dateisuche
                 -- Punkt-Dateien (.gitignore, .clangd, ...) gehören dazu. Was in .gitignore steht,
                 -- bleibt draußen, nur .env-Dateien werden trotzdem gezeigt (zweiter fd-Aufruf).

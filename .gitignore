@@ -1,2 +1,6 @@
 # Von nvim selbst erzeugt, gehört nicht zur Konfiguration
 nvim-pack-lock.json
+
+# Sicherungskopien und Python-Zwischendateien
+*.bak
+__pycache__/

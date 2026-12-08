@@ -32,6 +32,8 @@ mindmap
       diffview
     Debugger
       nvim-dap
+    LaTeX
+      vimtex
     Markdown
       render-markdown
       markdown-preview
@@ -44,7 +46,8 @@ mindmap
 | catppuccin | Farbschema (Mocha, dunkel) | [README](https://github.com/catppuccin/nvim) |
 | bufferline | Reiter oben für offene Dateien           | [README](https://github.com/akinsho/bufferline.nvim)   |
 | lualine    | Statuszeile unten                        | [README](https://github.com/nvim-lualine/lualine.nvim) |
-| snacks     | QOL Anpassungen                          | [README](https://github.com/folke/snacks.nvim)         |
+| snacks     | QOL Anpassungen, Startseite auch bei `nvim .` | [README](https://github.com/folke/snacks.nvim)         |
+| noice      | Befehlszeile und Meldungen als Fenster   | [README](https://github.com/folke/noice.nvim)          |
 | which-key  | Zeigt nach `Leader` die möglichen Tasten | [README](https://github.com/folke/which-key.nvim)      |
 
 ## Suchen und Dateien
@@ -65,6 +68,7 @@ mindmap
 | conform                     | Formatiert Code, auch beim Speichern      | [README](https://github.com/stevearc/conform.nvim)                                                           |
 | nvim-treesitter             | Farben und Struktur für Code              | [README](https://github.com/nvim-treesitter/nvim-treesitter)                                                 |
 | todo-comments               | Hebt TODO und FIXME hervor und findet sie | [README](https://github.com/folke/todo-comments.nvim)                                                        |
+| nvim-autopairs              | Schließt Klammern und Anführungszeichen   | [README](https://github.com/windwp/nvim-autopairs)                                                           |
 | undotree                    | Baum aller Änderungen zum Zurückgehen     | [README](https://github.com/mbbill/undotree)                                                                 |
 
 ## LSP
@@ -78,6 +82,7 @@ mindmap
 | C, C++, Arduino | clangd | clang-format |
 | Python | basedpyright, ruff | ruff |
 | Lua | lua_ls | stylua |
+| LaTeX | texlab | latexindent |
 | JSON, YAML, Markdown, JavaScript | | prettier |
 
 ## Git
@@ -96,6 +101,12 @@ mindmap
 | nvim-dap-ui           | Fenster mit Variablen und Aufrufen | [README](https://github.com/rcarriga/nvim-dap-ui)            |
 | nvim-dap-virtual-text | Zeigt Werte direkt im Code         | [README](https://github.com/theHamsta/nvim-dap-virtual-text) |
 | nvim-dap-python       | Debuggen von Python                | [README](https://github.com/mfussenegger/nvim-dap-python)    |
+
+## LaTeX
+
+| Name | Wofür | Nachlesen |
+|---|---|---|
+| vimtex | Baut die PDF beim Speichern, springt zwischen Text und PDF | [README](https://github.com/lervag/vimtex) |
 
 ## Markdown
 

@@ -29,10 +29,18 @@ map.set("n", "<leader>v", "<cmd>vsplit<CR>", { silent = true, desc = "Vertikal t
 map.set("n", "<leader>xs", "<cmd>close<CR>", { silent = true, desc = "Fenster schließen" })
 
 -- Fensternavigation
-map.set("n", "<C-h>", "<C-w>h", opts) -- Fenster links
-map.set("n", "<C-j>", "<C-w>j", opts) -- Fenster unten
-map.set("n", "<C-k>", "<C-w>k", opts) -- Fenster oben
-map.set("n", "<C-l>", "<C-w>l", opts) -- Fenster rechts
+-- CTRL + hjkl: Split in der Richtung; gibt es keinen, weiter zum tmux-Bereich bzw. Hyprland-Fenster
+-- (Skript bin/fenster-nav; ohne das Skript bleibt es bei den Splits)
+local fenster_nav = vim.fn.expand("~/.local/bin/fenster-nav")
+for _, key in ipairs({ "h", "j", "k", "l" }) do
+    map.set("n", "<C-" .. key .. ">", function()
+        local win = vim.api.nvim_get_current_win()
+        vim.cmd.wincmd(key)
+        if win == vim.api.nvim_get_current_win() and vim.fn.executable(fenster_nav) == 1 then
+            vim.system({ fenster_nav, key })
+        end
+    end, opts)
+end
 
 -- Einrückung
 map.set("v", "<", "<gv", opts) -- Nach links einrücken
