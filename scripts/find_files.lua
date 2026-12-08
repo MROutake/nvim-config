@@ -3,7 +3,7 @@
 local seen = {}
 
 local function fd(args)
-    local cmd = vim.list_extend({ "fd", "--type", "f", "--hidden", "--exclude", ".git" }, args)
+    local cmd = vim.list_extend({ "fd", "--type", "f", "--hidden", "--exclude", ".git", "--exclude", ".cache", "--exclude", ".pio" }, args)
     local res = vim.system(cmd, { text = true }):wait()
     for line in (res.stdout or ""):gmatch("[^\r\n]+") do
         if not seen[line] then
