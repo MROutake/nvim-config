@@ -53,7 +53,11 @@ local function compiledb(dir)
                 return
             end
             vim.notify("PlatformIO: clangd kennt jetzt die Bibliotheken")
-            pcall(vim.cmd, "LspRestart clangd")
+            -- Neustart ohne :LspRestart (gibt es nicht mehr): beenden, warten bis weg, neu einschalten
+            vim.lsp.enable("clangd", false)
+            for _, c in ipairs(vim.lsp.get_clients({ name = "clangd" })) do c:stop(true) end
+            vim.wait(3000, function() return #vim.lsp.get_clients({ name = "clangd" }) == 0 end, 50)
+            vim.lsp.enable("clangd")
         end)
     end)
 end
@@ -61,7 +65,8 @@ end
 -- Debuggen: Debug-Firmware bauen, OpenOCD starten, dann verbindet sich der gdb des Boards
 -- (spricht DAP) mit nvim-dap. Flashen und Start-Breakpoint erledigt das Skript von python/pio_dap.py.
 local openocd
-local PIO_PYTHON = vim.fn.expand("~/.local/share/uv/tools/platformio/bin/python") -- uv tool install platformio
+local PIO_PYTHON = vim.fn.expand(vim.fn.has("win32") == 1 and "~/AppData/Roaming/uv/tools/platformio/Scripts/python.exe"
+    or "~/.local/share/uv/tools/platformio/bin/python") -- uv tool install platformio
 local PIO_DAP = vim.fn.stdpath("config") .. "/python/pio_dap.py"
 
 local function debug_starten(dir, env, info, skript)

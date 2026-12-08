@@ -1,6 +1,6 @@
 -- Betriebssystem erkennen
 local is_windows = vim.fn.has("win32") == 1
-local home = vim.fn.expand("~")
+local home = vim.fs.normalize("~") -- mit "/", auch unter Windows
 
 -- Vertrauenswürdige Cross-Compiler
 local query_drivers = {}
@@ -11,6 +11,11 @@ if is_windows then
         -- PC-Compiler (MSYS2, 32-Bit-g++ der Unit-Tests)
         "C:/msys64/mingw64/bin/*",
         "C:/portable/mingw32/bin/*",
+
+        -- PlatformIO und Arduino IDE. Fehlt der Compiler hier, findet clangd die Arduino-Bibliotheken nicht.
+        home .. "/.platformio/packages/toolchain-*/bin/*-gcc.exe",
+        home .. "/.platformio/packages/toolchain-*/bin/*-g++.exe",
+        home .. "/AppData/Local/Arduino15/packages/**/bin/*-g*.exe",
 
         -- Xilinx Vitis
         "C:/Xilinx/Vitis/**/bin/armr5-none-eabi-g++.exe",
