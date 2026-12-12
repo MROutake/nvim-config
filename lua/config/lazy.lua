@@ -26,4 +26,6 @@ require("lazy").setup({
     spec = {
         { import = "plugins" },
     },
+    -- Lockfile ins beschreibbare State-Verzeichnis: die Config ist im Container nur lesbar eingehaengt
+    lockfile = vim.fn.stdpath("state") .. "/lazy-lock.json",
 })
